@@ -19,11 +19,12 @@ public class SecurityConfig {
                 // Configure endpoint security
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/auth/**").permitAll() // ✅ Allow login/register
+                        .requestMatchers("/api/trips/**").permitAll() // ✅ Allow trip browsing  
                         .anyRequest().authenticated()               // ✅ Protect everything else
                 )
 
-                // Allow testing with Postman/Angular easily
-                .httpBasic(httpBasic -> {}) // enables basic auth (optional for now)
+                // Disable default authentication for public endpoints
+                .httpBasic(httpBasic -> httpBasic.disable()) // disable basic auth
                 .formLogin(form -> form.disable()); // disable default login form
 
         return http.build();
