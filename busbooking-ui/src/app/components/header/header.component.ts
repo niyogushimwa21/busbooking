@@ -11,7 +11,7 @@ import { AuthService, User } from '../../core/services/auth.service';
     <header class="header">
       <div class="header-container">
         <!-- Logo -->
-        <a class="logo" routerLink="/trips" aria-label="BusBooking home">
+        <a class="logo" [routerLink]="isLoggedIn ? '/dashboard' : '/'" aria-label="BusBooking home">
           <div class="logo-icon">
             <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
@@ -24,13 +24,22 @@ import { AuthService, User } from '../../core/services/auth.service';
 
         <!-- Navigation -->
         <nav class="nav">
+          <a routerLink="/dashboard" routerLinkActive="active" class="nav-link" aria-label="My Dashboard" *ngIf="isLoggedIn">
+            <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="3" y="3" width="7" height="7" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              <rect x="14" y="3" width="7" height="7" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              <rect x="14" y="14" width="7" height="7" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              <rect x="3" y="14" width="7" height="7" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+            Dashboard
+          </a>
           <a routerLink="/trips" routerLinkActive="active" class="nav-link" aria-label="Browse trips">
             <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M9 20L3 17V4L9 7M9 20L15 17M9 20V7M15 17L21 20V7L15 4M15 17V4M9 7L15 4" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
             </svg>
             Trips
           </a>
-          <a routerLink="/bookings" routerLinkActive="active" class="nav-link" aria-label="View my bookings">
+          <a routerLink="/bookings" routerLinkActive="active" class="nav-link" aria-label="View my bookings" *ngIf="isLoggedIn">
             <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M9 12H15M9 16H15M17 21H7C5.89543 21 5 20.1046 5 19V5C5 3.89543 5.89543 3 7 3H12.5858C12.851 3 13.1054 3.10536 13.2929 3.29289L19.7071 9.70711C19.8946 9.89464 20 10.149 20 10.4142V19C20 20.1046 19.1046 21 18 21H17Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
             </svg>

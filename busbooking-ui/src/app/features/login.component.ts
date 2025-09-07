@@ -93,7 +93,7 @@ export class LoginComponent {
       next: (response) => {
         this.loading = false;
         if (response.token) {
-          this.router.navigate(['/trips']);
+          this.router.navigate(['/dashboard']);
         } else {
           this.error = response.message || 'Login failed';
         }
