@@ -1,4 +1,6 @@
 import { Routes } from '@angular/router';
+import { HomeComponent } from './features/home.component';
+import { DashboardComponent } from './features/dashboard.component';
 import { TripsComponent } from './features/trips.component';
 import { BookingsComponent } from './features/bookings.component';
 import { ContactComponent } from './features/contact.component';
@@ -10,7 +12,8 @@ import { RegisterComponent } from './features/register.component';
 import { AdminGuard } from './core/guards/admin.guard';
 
 export const routes: Routes = [
-  { path: '', redirectTo: 'trips', pathMatch: 'full' },
+  { path: '', component: HomeComponent },
+  { path: 'dashboard', component: DashboardComponent },
   { path: 'trips', component: TripsComponent },
   { path: 'trips/:id', component: TripDetailsComponent },
   { path: 'bookings', component: BookingsComponent },
