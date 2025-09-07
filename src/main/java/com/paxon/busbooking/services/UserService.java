@@ -61,10 +61,10 @@ public class UserService {
         Optional<User> userOpt;
 
         // Try to find by email first
-        if (request.getIdentifier().contains("@")) {
-            userOpt = userRepository.findByEmail(request.getIdentifier());
+        if (request.getEmail().contains("@")) {
+            userOpt = userRepository.findByEmail(request.getEmail());
         } else {
-            userOpt = userRepository.findByUsername(request.getIdentifier());
+            userOpt = userRepository.findByUsername(request.getEmail());
         }
 
         if (userOpt.isEmpty()) {

@@ -1,14 +1,14 @@
 package com.paxon.busbooking.dto;
 
 public class LoginRequest {
-    private String identifier; // can be email or username
+    private String email;
     private String password;
 
-    public String getIdentifier() {
-        return identifier;
+    public String getEmail() {
+        return email;
     }
-    public void setIdentifier(String identifier) {
-        this.identifier = identifier;
+    public void setEmail(String email) {
+        this.email = email;
     }
 
     public String getPassword() {
@@ -16,5 +16,13 @@ public class LoginRequest {
     }
     public void setPassword(String password) {
         this.password = password;
+    }
+    
+    // For backward compatibility, also support identifier field
+    public String getIdentifier() {
+        return email;
+    }
+    public void setIdentifier(String identifier) {
+        this.email = identifier;
     }
 }
