@@ -15,17 +15,15 @@ public class SecurityConfig {
         http
                 // Disable CSRF for APIs
                 .csrf(csrf -> csrf.disable())
-
-                // Configure endpoint security
+                
+                // Allow all requests without authentication
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/auth/**").permitAll() // ✅ Allow login/register
-                        .requestMatchers("/api/trips/**").permitAll() // ✅ Allow trip browsing  
-                        .anyRequest().authenticated()               // ✅ Protect everything else
+                        .anyRequest().permitAll()
                 )
-
-                // Disable default authentication for public endpoints
-                .httpBasic(httpBasic -> httpBasic.disable()) // disable basic auth
-                .formLogin(form -> form.disable()); // disable default login form
+                
+                // Disable all default authentication
+                .httpBasic(httpBasic -> httpBasic.disable())
+                .formLogin(form -> form.disable());
 
         return http.build();
     }
